@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090458-81C9-SilveiraContrerasCompleteGeneralizedPowerGraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group. The full generalized power graph $\\mathcal{P}_{\\bullet}(G)$ has vertex set $G$. Two distinct elements $x,y\\in G$ are adjacent if and only if, for some integer $k\\geq 1$ and some $g_1,\\ldots,g_k\\in G$, either\n$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{or}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).\n$$\n\nCharacterize when $\\mathcal{P}_{\\bullet}(G)$ is complete. Is it complete if and only if every pair of normal subgroups $N,M\\trianglelefteq G$ satisfies $N\\subseteq M$ or $M\\subseteq N$?",
+          "title": "Silveira and Contreras Rojas’s Problem 3.14 on completeness of the full generalized power graph of a finite group",
+          "value": "The characterization gives a group-theoretic criterion covering every finite group and relates the graph defined by conjugate products to the inclusion order on normal subgroups."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群。全广义幂图 $\\mathcal{P}_{\\bullet}(G)$ 的顶点集为 $G$。两个不同的元素 $x,y\\in G$ 相邻，当且仅当存在整数 $k\\geq 1$ 和元素 $g_1,\\ldots,g_k\\in G$，使得\n$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{或}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).\n$$\n\n刻画 $\\mathcal{P}_{\\bullet}(G)$ 何时为完全图。它是完全图是否等价于任意两个正规子群 $N,M\\trianglelefteq G$ 都满足 $N\\subseteq M$ 或 $M\\subseteq N$？",
+          "title": "Silveira 与 Contreras Rojas 关于有限群全广义幂图完备性的第 3.14 题",
+          "value": "这一刻画给出适用于任意有限群的群论判据，将由共轭元乘积定义的图与正规子群的包含关系联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Danilo Silveira",
+          "Yerko Contreras Rojas"
+        ],
+        "locator": "§3, Problem 3.14, printed and PDF p. 8, immediately before §4.",
+        "path": "README.md",
+        "prior_credit": "Danilo Silveira and Yerko Contreras Rojas posed Problem 3.14 and treated several families in §3. TrureTuring contributors (The Omega Institute) proved the general classification by comparability of normal subgroups in SilveiraContrerasCompletePowerGraph.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "ac563484eb32910122d3ad99ed97337c14daef0b",
+        "sha256": "e89b7e05dbfbb7d36661ac2b86bc26f291f29e5fd1926452be2c1d954d3e3b54"
+      },
+      "state": "preparing",
+      "target_digest": "60bf94e6b9501c0e1eab81593f19c8c9fcf9719981d702bd88d45df00f1e3a7a"
+    }
+  }
 }
