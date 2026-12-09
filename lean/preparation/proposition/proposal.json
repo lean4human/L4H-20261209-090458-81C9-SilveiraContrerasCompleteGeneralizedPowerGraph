@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group.",
+      "id": "finite-group",
+      "lean_fragment": "∀ (G : Type u) [Group G] [Finite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for some integer $k\\geq 1$ and some $g_1,\\ldots,g_k\\in G$, either\n$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{or}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).",
+      "id": "ordered-conjugate-product",
+      "lean_fragment": "∃ xs : List G, xs ≠ [] ∧ (∀ z ∈ xs, ∃ g : G, g⁻¹ * x * g = z) ∧ xs.prod = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full generalized power graph $\\mathcal{P}_{\\bullet}(G)$ has vertex set $G$. Two distinct elements $x,y\\in G$ are adjacent if and only if",
+      "id": "full-undirected-graph",
+      "lean_fragment": "def silveiraContrerasFullPowerGraph (G : Type u) [Group G] : SimpleGraph G where\n  Adj x y := x ≠ y ∧\n    (silveiraContrerasConjugateProduct x y ∨ silveiraContrerasConjugateProduct y x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Completeness means that every two distinct vertices are adjacent.",
+      "id": "completeness",
+      "lean_fragment": "silveiraContrerasFullPowerGraph G = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it complete if and only if every pair of normal subgroups $N,M\\trianglelefteq G$ satisfies $N\\subseteq M$ or $M\\subseteq N$?",
+      "id": "normal-subgroup-characterization",
+      "lean_fragment": "silveiraContrerasFullPowerGraph G = ⊤ ↔\n      ∀ (N M : Subgroup G), N.Normal → M.Normal → N ≤ M ∨ M ≤ N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac563484eb32910122d3ad99ed97337c14daef0b",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition characterizes completeness by pairwise inclusion comparability of normal subgroups. TrureTuring proves the two directions using singleton normal closures and treats edges incident to the identity.",
+      "credit": "Danilo Silveira and Yerko Contreras Rojas posed the classification in Problem 3.14 of arXiv:2611.17525v1. The normal-subgroup criterion and Lean proof are credited to TrureTuring at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The paper classifies completeness for several families and asks for a criterion covering all finite groups. Ordered products of conjugates link the graph to the normal subgroups of the group.",
+      "statement": "Let $G$ be a finite group. The full generalized power graph $\\mathcal{P}_{\\bullet}(G)$ has vertex set $G$. Two distinct elements $x,y\\in G$ are adjacent if and only if, for some integer $k\\geq 1$ and some $g_1,\\ldots,g_k\\in G$, either\n$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{or}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).\n$$\n\nCharacterize when $\\mathcal{P}_{\\bullet}(G)$ is complete. Is it complete if and only if every pair of normal subgroups $N,M\\trianglelefteq G$ satisfies $N\\subseteq M$ or $M\\subseteq N$?",
+      "title": "Silveira and Contreras Rojas’s Problem 3.14 on completeness of the full generalized power graph of a finite group"
+    },
+    "zh": {
+      "contribution": "冻结命题以正规子群两两包含可比作为完全性的充要条件。TrureTuring 用单元素集的正规闭包证明两个方向，并处理与单位元相接的边。",
+      "credit": "Danilo Silveira 和 Yerko Contreras Rojas 在 arXiv:2611.17525v1 的问题 3.14 提出分类问题。正规子群判据和 Lean 证明归于固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 TrureTuring。",
+      "motivation": "论文讨论若干类群的广义幂图完备性，并提问如何刻画所有满足这一性质的有限群。共轭元的有序乘积将相邻关系与正规子群联系起来。",
+      "statement": "设 $G$ 为有限群。全广义幂图 $\\mathcal{P}_{\\bullet}(G)$ 的顶点集为 $G$。两个不同的元素 $x,y\\in G$ 相邻，当且仅当存在整数 $k\\geq 1$ 和元素 $g_1,\\ldots,g_k\\in G$，使得\n$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{或}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).\n$$\n\n刻画 $\\mathcal{P}_{\\bullet}(G)$ 何时为完全图。它是完全图是否等价于任意两个正规子群 $N,M\\trianglelefteq G$ 都满足 $N\\subseteq M$ 或 $M\\subseteq N$？",
+      "title": "Silveira 与 Contreras Rojas 关于有限群全广义幂图完备性的第 3.14 题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090458-81C9-SilveiraContrerasCompleteGeneralizedPowerGraph",
+  "review_scope": {
+    "boundary_cases": "The trivial group gives a one-vertex complete graph and a one-element normal-subgroup lattice. The identity is a vertex in every group. A nonidentity x in a finite group has positive order, so that many copies of x give the required edge to the identity.",
+    "correspondence": {
+      "conclusion": "The full generalized power graph is complete exactly when every pair of normal subgroups is comparable by inclusion.",
+      "correspondence": "Section 1's product of k conjugates gives a nonempty list of k factors, and witnesses for each entry of such a list give the conjugators in the same order. Ignoring direction gives the disjunction, and equality to the top simple graph expresses completeness. For the criterion, finite order identifies products with membership in singleton normal closures. Their comparability gives all edges, and separating elements of two incomparable normal subgroups gives a missing edge.",
+      "definitions": "The full graph on all of G forgets the direction of ordered nonempty conjugate products and joins distinct vertices. The top simple graph joins all distinct vertices. Normal subgroups are compared by inclusion.",
+      "hypotheses": "The classification applies to an arbitrary finite group. Normality is required of both subgroups in the comparison. The adjacency definition is available for any group.",
+      "reviewer": "site-review-IX3P_aeECy7Mca9Olap4geElOS26mclQyZnN4vuguNs",
+      "scope": "Problem 3.14 asks for the finite-group classification. The normal-subgroup criterion is TrureTuring's answer. Problem 3.12 concerns graph properties of p-subgroups, while Problem 4.3 concerns connectivity and diameter in the proper graph of a torsion group with cyclic center.",
+      "source_statement": "Problem 3.14 in §3 on printed and PDF p. 8 of arXiv:2611.17525v1 asks for all finite groups with complete P•(G). Section 1 on p. 1 defines P•(G)."
+    },
+    "dependencies": "The graph and question come from §1 and Problem 3.14 of the fixed arXiv version. The standalone target uses Mathlib group, list, subgroup and simple graph definitions. The proof invokes the fixed TrureTuring theorem result for both directions.",
+    "domains": "The carrier is any finite group in universe u. Vertices are all group elements. Product witnesses are ordered nonempty lists of group elements. The criterion ranges over all subgroups of the same group, with normality assumed for each.",
+    "nonvacuity": "A cyclic group of prime order satisfies both sides of the equivalence. In C₂ × C₂, distinct nonidentity elements generate incomparable normal subgroups and have no edge, so both sides fail.",
+    "preparer": "site-publication-ac563484eb32910122d3ad99ed97337c14daef0b",
+    "reviewer": "site-review-IX3P_aeECy7Mca9Olap4geElOS26mclQyZnN4vuguNs",
+    "source_sha256": "e89b7e05dbfbb7d36661ac2b86bc26f291f29e5fd1926452be2c1d954d3e3b54",
+    "target_digest": "60bf94e6b9501c0e1eab81593f19c8c9fcf9719981d702bd88d45df00f1e3a7a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Danilo Silveira",
+      "Yerko Contreras Rojas"
+    ],
+    "locator": "§3, Problem 3.14, printed and PDF p. 8, immediately before §4.",
+    "path": "README.md",
+    "prior_credit": "Danilo Silveira and Yerko Contreras Rojas posed Problem 3.14 and treated several families in §3. TrureTuring contributors (The Omega Institute) proved the general classification by comparability of normal subgroups in SilveiraContrerasCompletePowerGraph.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "ac563484eb32910122d3ad99ed97337c14daef0b",
+    "sha256": "e89b7e05dbfbb7d36661ac2b86bc26f291f29e5fd1926452be2c1d954d3e3b54"
+  },
+  "source_digest": "e89b7e05dbfbb7d36661ac2b86bc26f291f29e5fd1926452be2c1d954d3e3b54",
+  "sources": {
+    "README.md": {
+      "sha256": "e89b7e05dbfbb7d36661ac2b86bc26f291f29e5fd1926452be2c1d954d3e3b54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- `y` is an ordered, nonempty product of conjugates of `x`. -/\nprivate def silveiraContrerasConjugateProduct {G : Type u} [Group G] (x y : G) : Prop :=\n  ∃ xs : List G, xs ≠ [] ∧ (∀ z ∈ xs, ∃ g : G, g⁻¹ * x * g = z) ∧ xs.prod = y\n\n/-- The full undirected generalized power graph from Section 1 of arXiv:2611.17525v1. -/\ndef silveiraContrerasFullPowerGraph (G : Type u) [Group G] : SimpleGraph G where\n  Adj x y := x ≠ y ∧\n    (silveiraContrerasConjugateProduct x y ∨ silveiraContrerasConjugateProduct y x)\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The classification asked for in Silveira and Contreras Rojas's Problem 3.14. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Finite G],\n    silveiraContrerasFullPowerGraph G = ⊤ ↔\n      ∀ (N M : Subgroup G), N.Normal → M.Normal → N ≤ M ∨ M ≤ N\n",
+    "state": "preparing",
+    "target_digest": "60bf94e6b9501c0e1eab81593f19c8c9fcf9719981d702bd88d45df00f1e3a7a"
+  },
+  "target_id": "proposition"
+}

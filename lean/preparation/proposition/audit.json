@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton carrier with its group structure is included. The top graph on that carrier has no edges.",
+      "clause": "finite-group",
+      "conclusion": "For each such group the target states an equivalence between graph completeness and normal-subgroup comparability.",
+      "definitions": "Finite G expresses finiteness of the carrier as a proposition. Group G provides the group structure.",
+      "dependencies": "The finite-group scope is explicit in Problem 3.14 on p. 8. Mathlib supplies the Group and Finite classes.",
+      "hypotheses": "The question assumes exactly a finite group at the outer binder. The admissible groups include nonabelian groups.",
+      "nonvacuity": "Finite cyclic groups and nonabelian finite groups such as S₃ belong to the quantified domain.",
+      "quantifiers": "The outer binder ranges over every group carrier in universe u with a finiteness instance.",
+      "scope_and_credit": "Silveira and Contreras Rojas posed the question for all finite groups in the fixed v1 manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When y is the identity and G is finite, orderOf x copies of x form a positive-length witness. When x is the identity every factor and the product equal the identity.",
+      "clause": "ordered-conjugate-product",
+      "conclusion": "The product equals the designated target y. Exchanging the endpoints defines the other product direction.",
+      "definitions": "Each factor z obeys g⁻¹ * x * g = z for some g, and List.prod multiplies in list order. Entrywise witnesses and an ordered list of conjugators give equivalent representations.",
+      "dependencies": "The conjugation convention and displayed order are those of §1 on p. 1. Mathlib supplies ordered list products.",
+      "hypotheses": "Each conjugator and each factor belongs to G. A nonempty list imposes the positive length required in the README.",
+      "nonvacuity": "A conjugate of x can be reached with a single factor. Repeating x gives every positive power of x.",
+      "quantifiers": "For fixed x and y the condition chooses a nonempty list and admits a conjugator for each factor in that list.",
+      "scope_and_credit": "The paper defines the directed relation. The Lean predicate implements its witness, and the enclosing adjacency tests distinctness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity remains a vertex and the inequality excludes every loop, including at the identity.",
+      "clause": "full-undirected-graph",
+      "conclusion": "An edge joins a distinct pair exactly when a conjugate product realizes at least one orientation.",
+      "definitions": "SimpleGraph G has every element of G as a vertex. The disjunction takes the union of the two ordered relations.",
+      "dependencies": "Section 1 calls P•(G) the undirected graph obtained by forgetting edge directions. Its proper variant deletes the identity.",
+      "hypotheses": "Distinctness is required for an edge. A group structure suffices to define the graph on the full carrier.",
+      "nonvacuity": "In C₂ the nonidentity vertex has an edge to the identity, witnessed by two copies of the nonidentity element.",
+      "quantifiers": "Adjacency is defined on all x and y of the group carrier. Each orientation may use its own list witness.",
+      "scope_and_credit": "The target uses the full undirected graph that Silveira and Contreras Rojas name in Problem 3.14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the trivial group completeness holds vacuously. Positive order supplies the identity edges for the other finite groups.",
+      "clause": "completeness",
+      "conclusion": "Equality to top expresses completeness because both graphs are loopless and top contains every admissible edge.",
+      "definitions": "The top simple graph has adjacency x ≠ y. Equality of simple graphs is determined by their adjacency relations.",
+      "dependencies": "Problem 3.14 asks about completeness. Mathlib's SimpleGraph.top_adj identifies adjacency in the top graph.",
+      "hypotheses": "The equality uses the graph on all the elements of the selected finite group and the top graph on the same type.",
+      "nonvacuity": "The nonidentity pair from two distinct factors of C₂ × C₂ has no edge, whereas the graph of C₂ is complete.",
+      "quantifiers": "Every pair of distinct group elements must be adjacent, including pairs with the identity as an endpoint.",
+      "scope_and_credit": "The completeness condition is the graph property specified by the authors in Problem 3.14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal subgroups are comparable by reflexivity. The trivial subgroup is comparable with each normal subgroup.",
+      "clause": "normal-subgroup-characterization",
+      "conclusion": "Completeness implies comparability of all normal subgroups, and their comparability implies completeness.",
+      "definitions": "N.Normal and M.Normal express normality. N ≤ M and M ≤ N mean the two possible directions of subgroup inclusion.",
+      "dependencies": "The TrureTuring theorem result at the pinned revision proves both implications using the product description of singleton normal closures.",
+      "hypotheses": "Both subgroups must be normal to invoke comparability. The proof uses finiteness to obtain list witnesses from normal-closure membership.",
+      "nonvacuity": "The two direct factors of C₂ × C₂ are incomparable normal subgroups. Finite simple groups have only the extremal normal subgroups, which are comparable.",
+      "quantifiers": "For the same arbitrary finite group, the right side ranges over every ordered pair of subgroups N and M.",
+      "scope_and_credit": "The authors ask for a characterization in Problem 3.14. The precise normal-subgroup criterion in the README is the TrureTuring answer credited in the accepted publication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66b2314c2242951b07aec63594113e76be47a867079af8d225a6643598a727d3",
+  "repository": "lean4human/L4H-20261209-090458-81C9-SilveiraContrerasCompleteGeneralizedPowerGraph",
+  "reviewer_operation": "site-review-IX3P_aeECy7Mca9Olap4geElOS26mclQyZnN4vuguNs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper asks for all finite groups with complete P•(G) in Problem 3.14 on p. 8. Section 1 on p. 1 specifies all vertices, distinct endpoints, ordered products of g⁻¹xg and the undirected graph. The frozen README and Lean express these data, including identity vertices and nonempty witnesses. The question is encoded as a precise characterization by the normal-subgroup criterion credited to TrureTuring in the accepted publication. The paper itself gives family results in §3. Its Lemma 2.1(5) supplies a related route from conjugate-generated subgroups. For finite groups the upstream theorem identifies singleton normal closure membership with a nonempty product, including the identity via a list of length orderOf x. Comparable closures give an edge for every distinct pair. Elements from the opposite differences of incomparable normal subgroups have neither edge direction. These arguments give necessity and sufficiency over the entire source domain.",
+  "source_digest": "e89b7e05dbfbb7d36661ac2b86bc26f291f29e5fd1926452be2c1d954d3e3b54",
+  "target_id": "proposition"
+}
